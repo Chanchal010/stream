@@ -1,0 +1,10 @@
+/node_modules
+.env
+
+# FFmpeg files
+/ffmpeg/
+/ffmpeg/**
+*.exe
+ffmpeg*.exe
+ffplay*.exe
+ffprobe*.exe

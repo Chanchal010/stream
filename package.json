@@ -1,0 +1,64 @@
+{
+  "name": "smart-market",
+  "version": "0.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=18 <23"
+  },
+  "scripts": {
+    "start": "nodemon app.js",
+    "media-server": "node media-server.js",
+    "verify": "bash verify-system.sh",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "deploy:linux": "bash deploy-linux.sh",
+    "pm2:start": "pm2 start ecosystem.config.js",
+    "pm2:stop": "pm2 stop ecosystem.config.js",
+    "pm2:restart": "pm2 restart ecosystem.config.js",
+    "pm2:delete": "pm2 delete ecosystem.config.js",
+    "logs": "pm2 logs",
+    "check-system": "node check-system.js",
+    "postinstall": "node check-system.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-cloudfront": "^3.828.0",
+    "@aws-sdk/client-s3": "^3.828.0",
+    "@aws-sdk/middleware-retry": "^3.370.0",
+    "@aws-sdk/util-retry": "^3.374.0",
+    "aws-embedded-metrics": "^4.2.0",
+    "aws-sdk": "^2.1684.0",
+    "axios": "^1.6.7",
+    "bcrypt": "^5.1.1",
+    "chokidar": "^4.0.3",
+    "colors": "^1.4.0",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "crypto": "^1.0.1",
+    "dotenv": "^16.6.1",
+    "express": "^4.18.2",
+    "firebase-admin": "^13.4.0",
+    "googleapis": "^134.0.0",
+    "http-errors": "^2.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "mime-types": "^3.0.1",
+    "moment": "^2.30.1",
+    "mongoose": "^8.3.1",
+    "morgan": "^1.10.0",
+    "multer": "^1.4.5-lts.2",
+    "node-cron": "^4.2.1",
+    "node-fetch": "^2.7.0",
+    "node-media-server": "^4.0.4",
+    "nodemon": "^3.1.0",
+    "pug": "^3.0.3",
+    "uuid": "^11.1.0"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "coveragePathIgnorePatterns": [
+      "/node_modules/"
+    ]
+  }
+}

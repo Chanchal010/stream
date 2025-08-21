@@ -1,0 +1,186 @@
+{
+  "_comment": "CloudWatch Alarms for Superbuzz Production Monitoring",
+  "_instructions": [
+    "1. Replace YOUR_ACCOUNT_ID with your actual AWS account ID",
+    "2. Create SNS topic 'SuperbuzzAlerts' in ap-south-1 region",
+    "3. Deploy using: aws cloudwatch put-metric-alarm --cli-input-json file://cloudwatch-alarms.json",
+    "4. Or use AWS CLI/Terraform/CloudFormation to deploy these alarms"
+  ],
+  "Alarms": [
+    {
+      "AlarmName": "SuperbuzzUploadErrorAlarm",
+      "AlarmDescription": "Alarm when S3 upload errors exceed threshold",
+      "MetricName": "UploadError",
+      "Namespace": "Superbuzz",
+      "Statistic": "Sum",
+      "Dimensions": [
+        {
+          "Name": "Environment",
+          "Value": "production"
+        },
+        {
+          "Name": "Service",
+          "Value": "superbuzz-streaming"
+        }
+      ],
+      "Period": 300,
+      "EvaluationPeriods": 1,
+      "Threshold": 5,
+      "ComparisonOperator": "GreaterThanThreshold",
+      "TreatMissingData": "notBreaching",
+      "AlarmActions": [
+        "arn:aws:sns:ap-south-1:YOUR_ACCOUNT_ID:SuperbuzzAlerts"
+      ]
+    },
+    {
+      "AlarmName": "SuperbuzzUploaderQueueDepthAlarm",
+      "AlarmDescription": "Alarm when uploader queue depth exceeds threshold",
+      "MetricName": "UploaderQueueDepth",
+      "Namespace": "Superbuzz",
+      "Statistic": "Maximum",
+      "Dimensions": [
+        {
+          "Name": "Environment",
+          "Value": "production"
+        },
+        {
+          "Name": "Service",
+          "Value": "superbuzz-streaming"
+        }
+      ],
+      "Period": 300,
+      "EvaluationPeriods": 2,
+      "Threshold": 50,
+      "ComparisonOperator": "GreaterThanThreshold",
+      "TreatMissingData": "notBreaching",
+      "AlarmActions": [
+        "arn:aws:sns:ap-south-1:YOUR_ACCOUNT_ID:SuperbuzzAlerts"
+      ]
+    },
+    {
+      "AlarmName": "SuperbuzzHealthCheckAlarm",
+      "AlarmDescription": "Alarm when health check reports unhealthy status",
+      "MetricName": "NMSRunning",
+      "Namespace": "Superbuzz",
+      "Statistic": "Minimum",
+      "Dimensions": [
+        {
+          "Name": "Environment",
+          "Value": "production"
+        },
+        {
+          "Name": "Service",
+          "Value": "superbuzz-streaming"
+        }
+      ],
+      "Period": 300,
+      "EvaluationPeriods": 1,
+      "Threshold": 1,
+      "ComparisonOperator": "LessThanThreshold",
+      "TreatMissingData": "breaching",
+      "AlarmActions": [
+        "arn:aws:sns:ap-south-1:YOUR_ACCOUNT_ID:SuperbuzzAlerts"
+      ]
+    },
+    {
+      "AlarmName": "SuperbuzzPublishFailureAlarm",
+      "AlarmDescription": "Alarm when RTMP publish failures exceed threshold",
+      "MetricName": "PublishFailure",
+      "Namespace": "Superbuzz",
+      "Statistic": "Sum",
+      "Dimensions": [
+        {
+          "Name": "Environment",
+          "Value": "production"
+        },
+        {
+          "Name": "Service",
+          "Value": "superbuzz-streaming"
+        }
+      ],
+      "Period": 300,
+      "EvaluationPeriods": 1,
+      "Threshold": 3,
+      "ComparisonOperator": "GreaterThanThreshold",
+      "TreatMissingData": "notBreaching",
+      "AlarmActions": [
+        "arn:aws:sns:ap-south-1:YOUR_ACCOUNT_ID:SuperbuzzAlerts"
+      ]
+    },
+    {
+      "AlarmName": "SuperbuzzActiveTranscodingAlarm",
+      "AlarmDescription": "Alarm when active transcodings exceed threshold (capacity planning)",
+      "MetricName": "ActiveTranscoding",
+      "Namespace": "Superbuzz",
+      "Statistic": "Sum",
+      "Dimensions": [
+        {
+          "Name": "Environment",
+          "Value": "production"
+        },
+        {
+          "Name": "Service",
+          "Value": "superbuzz-streaming"
+        }
+      ],
+      "Period": 300,
+      "EvaluationPeriods": 3,
+      "Threshold": 10,
+      "ComparisonOperator": "GreaterThanThreshold",
+      "TreatMissingData": "notBreaching",
+      "AlarmActions": [
+        "arn:aws:sns:ap-south-1:YOUR_ACCOUNT_ID:SuperbuzzAlerts"
+      ]
+    },
+    {
+      "AlarmName": "SuperbuzzCloudFrontInvalidationAlarm",
+      "AlarmDescription": "Alarm when CloudFront invalidations exceed threshold (cost control)",
+      "MetricName": "CloudFrontInvalidation",
+      "Namespace": "Superbuzz",
+      "Statistic": "Sum",
+      "Dimensions": [
+        {
+          "Name": "Environment",
+          "Value": "production"
+        },
+        {
+          "Name": "Service",
+          "Value": "superbuzz-streaming"
+        }
+      ],
+      "Period": 3600,
+      "EvaluationPeriods": 1,
+      "Threshold": 1000,
+      "ComparisonOperator": "GreaterThanThreshold",
+      "TreatMissingData": "notBreaching",
+      "AlarmActions": [
+        "arn:aws:sns:ap-south-1:YOUR_ACCOUNT_ID:SuperbuzzAlerts"
+      ]
+    },
+    {
+      "AlarmName": "SuperbuzzUploaderNotHealthyAlarm",
+      "AlarmDescription": "Alarm when uploader is not healthy",
+      "MetricName": "UploaderHealthy",
+      "Namespace": "Superbuzz",
+      "Statistic": "Minimum",
+      "Dimensions": [
+        {
+          "Name": "Environment",
+          "Value": "production"
+        },
+        {
+          "Name": "Service",
+          "Value": "superbuzz-streaming"
+        }
+      ],
+      "Period": 300,
+      "EvaluationPeriods": 2,
+      "Threshold": 1,
+      "ComparisonOperator": "LessThanThreshold",
+      "TreatMissingData": "breaching",
+      "AlarmActions": [
+        "arn:aws:sns:ap-south-1:YOUR_ACCOUNT_ID:SuperbuzzAlerts"
+      ]
+    }
+  ]
+} 
