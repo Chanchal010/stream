@@ -8,4 +8,4 @@
 ffmpeg*.exe
 ffplay*.exe
 ffprobe*.exe
-cloudwatch-alarms.json
+service/superbuzz-d83bb-firebase-adminsdk-fbsvc-c7c86c58e0.json
