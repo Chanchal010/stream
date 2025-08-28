@@ -1,4 +1,4 @@
-# 🎬 Superbuzz Backend
+# 🎬 Stream Backend
 
 A comprehensive live streaming platform backend built with Node.js, featuring real-time streaming, user management, gift systems, and cloud integration.
 
